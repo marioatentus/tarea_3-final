@@ -1,0 +1,71 @@
+//Definicion del JenkinsFile de la Tarea 3.
+
+pipeline {
+    agent {
+        kubernetes {
+            defaultContainer 'node-tool'          // donde corre cada sh si no se indica otro
+            yamlFile 'agent.yaml'                 // definición del Pod agente
+        }
+    }
+
+    environment {
+        APP_VERSION   = '3.0.0'
+        DH_REPO       = 'marioantonioramirezcaceres/tarea_3-final'
+        TAG_NOMBRE    = 'mario-ramirez'
+        K8S_NAMESPACE = 'ns-mario-ramirez'
+        DEPLOYMENT    = 'app-mario-ramirez'
+    }
+
+    stages {
+        stage('install') {
+            steps {
+                sh 'corepack enable'
+                sh 'node --version && pnpm --version'
+                sh 'pnpm install --frozen-lockfile'
+            }
+        }
+        stage('test') {
+            steps {
+                sh 'pnpm lint'
+                sh 'pnpm test'
+            }
+        }
+        stage('build') {
+            steps {
+                sh 'pnpm build'
+            }
+        }
+        stage('push') {
+            steps {
+                container('buildkit') {
+                    // Credencial: config.json montado desde el Secret regcred-dh (no está en este archivo).
+                    // Publica dos tags: el de nombre (lo usa el Deployment) y el de versión (APP_VERSION).
+                    sh '''
+                        export DOCKER_CONFIG=/docker-config/dockerhub
+
+                        buildctl-daemonless.sh build \
+                          --frontend dockerfile.v0 \
+                          --local context=. \
+                          --local dockerfile=. \
+                          --output type=image,\\"name=${DH_REPO}:${TAG_NOMBRE},${DH_REPO}:${APP_VERSION}\\",push=true
+                    '''
+                }
+            }
+        }
+        stage('deploy') {
+            steps {
+                container('kubectl-tool') {
+                    // Credencial: kubeconfig guardado en Jenkins con ID kubernetes-config (no está en este archivo).
+                    withKubeConfig([credentialsId: 'kubernetes-config',
+                                    serverUrl: 'https://kubernetes.default.svc']) {
+                        sh '''
+                            kubectl apply -f entrega.yaml
+                            kubectl -n ${K8S_NAMESPACE} rollout restart deployment/${DEPLOYMENT}
+                            kubectl -n ${K8S_NAMESPACE} rollout status deployment/${DEPLOYMENT} --timeout=300s
+                        '''
+                    }
+                }
+            }
+        }
+    }
+}

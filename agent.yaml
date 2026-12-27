@@ -1,0 +1,52 @@
+#Definicion del agente Jenkins de la Tarea 3.
+apiVersion: v1
+kind: Pod
+spec:
+  containers:                           # se suman al contenedor jnlp que agrega Jenkins
+    - name: node-tool                   # contenedor por defecto: install, test y build
+      image: node:24
+      command:
+        - cat                           # mantiene vivo el contenedor
+      tty: true
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "512Mi"
+        limits:
+          cpu: "2000m"
+          memory: "2Gi"
+    - name: buildkit                    # construye y publica la imagen sin Docker
+      image: moby/buildkit:rootless
+      command:
+        - cat
+      tty: true
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "256Mi"
+        limits:
+          cpu: "2000m"
+          memory: "2Gi"
+      volumeMounts:
+        - name: regcred-dh
+          mountPath: /docker-config/dockerhub   # aquí queda config.json con la credencial
+          readOnly: true
+    - name: kubectl-tool                # ejecuta kubectl en el stage deploy
+      image: alpine/k8s:1.36.1          # misma versión menor que el clúster
+      command:
+        - cat
+      tty: true
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          cpu: "500m"
+          memory: "256Mi"
+  volumes:                              # DENTRO de spec, a la altura de containers
+    - name: regcred-dh
+      secret:
+        secretName: regcred-dh          # debe existir en el namespace jenkins
+        items:
+          - key: .dockerconfigjson
+            path: config.json
