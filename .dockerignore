@@ -1,0 +1,8 @@
+# Lo que NO se envía al contexto de build
+node_modules
+dist
+coverage
+.git
+evidencias
+*.log
+.env

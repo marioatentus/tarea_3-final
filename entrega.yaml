@@ -1,0 +1,89 @@
+# Laboratorio 3 - Mario Ramirez
+# Namespace, ConfigMap, Secret, Deployment y Service de la aplicación.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ns-mario-ramirez
+  labels:
+    app: app-mario-ramirez
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-mario-ramirez
+  namespace: ns-mario-ramirez
+data:                                   # todos los valores son texto
+  AMBIENTE: "desarrollo"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-mario-ramirez
+  namespace: ns-mario-ramirez
+type: Opaque
+stringData:                             # texto plano; Kubernetes lo guarda en base64
+  API_KEY: "api-key-demo-mario-ramirez" # valor de ejemplo, NO una clave real
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-mario-ramirez
+  namespace: ns-mario-ramirez
+  labels:
+    app: app-mario-ramirez
+spec:
+  replicas: 2                           # requisito: al menos 2 réplicas
+  selector:
+    matchLabels:
+      app: app-mario-ramirez            # debe coincidir con template.metadata.labels
+  template:
+    metadata:
+      labels:
+        app: app-mario-ramirez          # el Service selecciona los Pods por esta etiqueta
+    spec:
+      containers:
+        - name: app-mario-ramirez       # nombre del contenedor
+          image: marioantonioramirezcaceres/tarea_3-final:mario-ramirez   # tag de nombre, no de versión
+          imagePullPolicy: Always       # el tag se reutiliza: descargar siempre la última publicación
+          env:
+            - name: PORT
+              value: "3000"
+            - name: AMBIENTE            # se lee desde el ConfigMap
+              valueFrom:
+                configMapKeyRef:
+                  name: config-mario-ramirez
+                  key: AMBIENTE
+            - name: API_KEY             # se lee desde el Secret
+              valueFrom:
+                secretKeyRef:
+                  name: secret-mario-ramirez
+                  key: API_KEY
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          readinessProbe:               # la app no tiene /health: se usa la ruta raíz
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-mario-ramirez
+  namespace: ns-mario-ramirez
+spec:
+  type: ClusterIP
+  selector:
+    app: app-mario-ramirez              # misma etiqueta que los Pods del Deployment
+  ports:
+    - name: http
+      port: 80                          # puerto del Service (port-forward 8080:80)
+      targetPort: 3000                  # puerto del contenedor
