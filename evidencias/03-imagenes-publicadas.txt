@@ -1,0 +1,5 @@
+ghcr.io/marioatentus/tarea_3-final:3.0.0                                                                                     8ac2712c2b11        270MB         65.1MB        
+ghcr.io/marioatentus/tarea_3-final:mario-ramirez                                                                             8ac2712c2b11        270MB         65.1MB        
+marioantonioramirezcaceres/tarea_3-final:3.0.0                                                                               8ac2712c2b11        270MB         65.1MB        
+marioantonioramirezcaceres/tarea_3-final:mario-ramirez                                                                       8ac2712c2b11        270MB         65.1MB        
+tarea_3-final:latest                                                                                                         8ac2712c2b11        270MB         65.1MB        

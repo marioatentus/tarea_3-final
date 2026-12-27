@@ -1,0 +1,675 @@
+Started by user Jenkins Admin
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-3dadfc0bab69f22c58b9efa7728f10aa/.git # timeout=10
+Setting origin to https://github.com/marioatentus/tarea_3-final.git
+ > git config remote.origin.url https://github.com/marioatentus/tarea_3-final.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/main
+Seen 1 remote branch
+Obtained Jenkinsfile.Mario-Ramirez from 62416e247d35b1a4108bc37d4a31aa3265c98c3d
+[Pipeline] Start of Pipeline
+[Pipeline] readTrusted
+Obtained agent.yaml from 62416e247d35b1a4108bc37d4a31aa3265c98c3d
+[Pipeline] podTemplate
+[Pipeline] {
+[Pipeline] node
+Created Pod: kubernetes jenkins/tarea-3-final-mario-ramirez-main-2-2lr3l-s95kl-cjbcv
+[PodInfo] jenkins/tarea-3-final-mario-ramirez-main-2-2lr3l-s95kl-cjbcv
+	Container [buildkit] waiting [ContainerCreating] No message
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kubectl-tool] waiting [ContainerCreating] No message
+	Container [node-tool] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [node-tool buildkit kubectl-tool jnlp]
+[PodInfo] jenkins/tarea-3-final-mario-ramirez-main-2-2lr3l-s95kl-cjbcv
+	Container [buildkit] waiting [ContainerCreating] No message
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [kubectl-tool] waiting [ContainerCreating] No message
+	Container [node-tool] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [node-tool buildkit kubectl-tool jnlp]
+Agent tarea-3-final-mario-ramirez-main-2-2lr3l-s95kl-cjbcv is provisioned from template Tarea_3-final-mario-ramirez_main_2-2lr3l-s95kl
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    kubernetes.jenkins.io/last-refresh: "1798402812022"
+    buildUrl: "http://jenkins.jenkins.svc.cluster.local:8080/job/Tarea_3-final-mario-ramirez/job/main/2/"
+    runUrl: "job/Tarea_3-final-mario-ramirez/job/main/2/"
+  labels:
+    jenkins/jenkins-jenkins-agent: "true"
+    jenkins/label-digest: "d375013da6a87b5fbcf951d35d237698f2e98a66"
+    jenkins/label: "Tarea_3-final-mario-ramirez_main_2-2lr3l"
+    kubernetes.jenkins.io/controller: "http___jenkins_jenkins_svc_cluster_local_8080x"
+  name: "tarea-3-final-mario-ramirez-main-2-2lr3l-s95kl-cjbcv"
+  namespace: "jenkins"
+spec:
+  containers:
+  - command:
+    - "cat"
+    image: "node:24"
+    name: "node-tool"
+    resources:
+      limits:
+        cpu: "2000m"
+        memory: "2Gi"
+      requests:
+        cpu: "500m"
+        memory: "512Mi"
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - command:
+    - "cat"
+    image: "moby/buildkit:rootless"
+    name: "buildkit"
+    resources:
+      limits:
+        cpu: "2000m"
+        memory: "2Gi"
+      requests:
+        cpu: "500m"
+        memory: "256Mi"
+    tty: true
+    volumeMounts:
+    - mountPath: "/docker-config/dockerhub"
+      name: "regcred-dh"
+      readOnly: true
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - command:
+    - "cat"
+    image: "alpine/k8s:1.36.1"
+    name: "kubectl-tool"
+    resources:
+      limits:
+        cpu: "500m"
+        memory: "256Mi"
+      requests:
+        cpu: "100m"
+        memory: "128Mi"
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_TUNNEL"
+      value: "jenkins-agent.jenkins.svc.cluster.local:50000"
+    - name: "JENKINS_AGENT_NAME"
+      value: "tarea-3-final-mario-ramirez-main-2-2lr3l-s95kl-cjbcv"
+    - name: "REMOTING_OPTS"
+      value: "-noReconnectAfter 1d"
+    - name: "JENKINS_NAME"
+      value: "tarea-3-final-mario-ramirez-main-2-2lr3l-s95kl-cjbcv"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:3391.va_37fa_a_305d6d-1-jdk25"
+    name: "jnlp"
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  volumes:
+  - name: "regcred-dh"
+    secret:
+      items:
+      - key: ".dockerconfigjson"
+        path: "config.json"
+      secretName: "regcred-dh"
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+
+Running on tarea-3-final-mario-ramirez-main-2-2lr3l-s95kl-cjbcv in /home/jenkins/agent/workspace/Tarea_3-final-mario-ramirez_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository https://github.com/marioatentus/tarea_3-final.git
+ > git init /home/jenkins/agent/workspace/Tarea_3-final-mario-ramirez_main # timeout=10
+Fetching upstream changes from https://github.com/marioatentus/tarea_3-final.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/marioatentus/tarea_3-final.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 62416e247d35b1a4108bc37d4a31aa3265c98c3d (main)
+ > git config remote.origin.url https://github.com/marioatentus/tarea_3-final.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 62416e247d35b1a4108bc37d4a31aa3265c98c3d # timeout=10
+Commit message: "Tarea 3: agent.yaml y Jenkinsfile.Mario-Ramirez"
+ > git rev-list --no-walk 62416e247d35b1a4108bc37d4a31aa3265c98c3d # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] container
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (install)
+[Pipeline] sh
++ corepack enable
+[Pipeline] sh
++ node --version
+v24.24.0
++ pnpm --version
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.31.0.tgz
+Downloading the pnpm 12.31.0 binary for linux-x64...
+12.31.0
+[Pipeline] sh
++ pnpm install --frozen-lockfile
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/jenkins/agent/.pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 643, reused 0, downloaded 120, added 119
+Progress: resolved 643, reused 0, downloaded 249, added 248
+Progress: resolved 643, reused 0, downloaded 360, added 359
+Progress: resolved 643, reused 0, downloaded 452, added 451
+Progress: resolved 643, reused 0, downloaded 518, added 517
+Progress: resolved 643, reused 0, downloaded 588, added 587
+Progress: resolved 643, reused 0, downloaded 630, added 629
+Progress: resolved 643, reused 0, downloaded 638, added 637
+[WARN] Request took 10068ms: https://registry.npmjs.org/@typescript-eslint%2Fparser
+[WARN] Request took 10229ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+Progress: resolved 643, reused 0, downloaded 643, added 642
+Progress: resolved 643, reused 0, downloaded 643, added 643, done
+Packages: +643 (100% downloaded)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Done in 11.7s using pnpm v12.31.0
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (test)
+[Pipeline] sh
++ pnpm lint
+$ eslint "{src,apps,libs,test}/**/*.ts" --fix
+
+/home/jenkins/agent/workspace/Tarea_3-final-mario-ramirez_main/src/main.ts
+  12:1  warning  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises
+
+✖ 1 problem (0 errors, 1 warning)
+
+[Pipeline] sh
++ pnpm test
+$ jest
+PASS src/env-config.spec.ts
+PASS src/app.controller.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        0.491 s
+Ran all test suites.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (build)
+[Pipeline] sh
++ pnpm build
+$ nest build
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (push)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] sh
++ export 'DOCKER_CONFIG=/docker-config/dockerhub'
++ buildctl-daemonless.sh build --frontend dockerfile.v0 --local 'context=.' --local 'dockerfile=.' --output 'type=image,"name=marioantonioramirezcaceres/tarea_3-final:mario-ramirez,marioantonioramirezcaceres/tarea_3-final:3.0.0",push=true'
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 903B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24
+#2 ...
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:24-alpine
+#4 DONE 1.6s
+
+#2 [internal] load metadata for docker.io/library/node:24
+#2 DONE 1.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 143B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 216.66kB done
+#6 DONE 0.0s
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 resolve docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#7 DONE 0.1s
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 resolve docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f 0.0s done
+#8 sha256:d314edef81a7b366cf0a24083b90927d1f649f7d485e68eecb45807fb6d7abcb 0B / 446B 0.2s
+#8 sha256:d314edef81a7b366cf0a24083b90927d1f649f7d485e68eecb45807fb6d7abcb 446B / 446B 0.6s done
+#8 sha256:ec93e39fa999ee9d4224d1cebea13c245f7467c8526baef4dc4452738ade02d3 0B / 1.25MB 0.2s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 0B / 60.27MB 0.2s
+#8 sha256:ec93e39fa999ee9d4224d1cebea13c245f7467c8526baef4dc4452738ade02d3 1.05MB / 1.25MB 2.7s
+#8 sha256:ec93e39fa999ee9d4224d1cebea13c245f7467c8526baef4dc4452738ade02d3 1.25MB / 1.25MB 2.9s done
+#8 sha256:27eaadc8f5a657d724e7b789209af889af24248618bcf8020dcfdef96c5ec6d3 3.32kB / 3.32kB 0.2s done
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 0B / 212.05MB 0.2s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 0B / 64.43MB 0.2s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 2.10MB / 60.27MB 5.3s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 2.10MB / 212.05MB 5.3s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:83945018ef1d3aa4549cb1365427798691677d6ba0daa9f8b92a7d7860987dbd 444B / 444B 0.2s done
+#7 sha256:b2c0fd336fa55771e605f285876d0d87bfe532815a216c1ffd967d2d3f0d10c6 1.26MB / 1.26MB 2.3s done
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 4.19MB / 57.67MB 9.9s
+#7 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 3.87MB / 3.87MB 7.0s done
+#7 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0.1s done
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 5.24MB / 60.27MB 9.5s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 2.10MB / 64.43MB 5.3s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 5.24MB / 212.05MB 10.4s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 8.39MB / 60.27MB 14.3s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 5.24MB / 64.43MB 10.4s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 8.39MB / 212.05MB 15.5s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 10.49MB / 57.67MB 20.1s
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 11.53MB / 60.27MB 18.9s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 8.39MB / 64.43MB 15.5s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 11.53MB / 212.05MB 20.6s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 14.68MB / 60.27MB 23.6s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 11.53MB / 64.43MB 20.6s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 14.68MB / 212.05MB 25.7s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 17.83MB / 57.67MB 30.3s
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 17.83MB / 60.27MB 28.7s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 14.68MB / 64.43MB 25.7s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 18.87MB / 212.05MB 30.8s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 19.92MB / 60.27MB 33.8s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 17.83MB / 64.43MB 30.8s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 23.07MB / 60.27MB 36.8s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 22.02MB / 212.05MB 35.9s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 24.12MB / 57.67MB 40.5s
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 20.97MB / 64.43MB 35.9s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 25.17MB / 60.27MB 41.9s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 25.17MB / 212.05MB 41.0s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 24.12MB / 64.43MB 41.0s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 28.31MB / 60.27MB 46.2s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 28.31MB / 212.05MB 46.1s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 31.46MB / 57.67MB 50.7s
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 27.26MB / 64.43MB 46.1s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 31.46MB / 60.27MB 51.2s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 31.46MB / 212.05MB 51.2s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 30.41MB / 64.43MB 51.2s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 34.60MB / 60.27MB 56.1s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 33.55MB / 212.05MB 56.3s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 36.70MB / 57.67MB 60.9s
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 32.51MB / 64.43MB 56.3s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 36.70MB / 60.27MB 61.2s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 36.70MB / 212.05MB 61.4s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 39.85MB / 60.27MB 64.5s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 36.70MB / 64.43MB 60.8s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 39.85MB / 212.05MB 66.5s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 42.99MB / 57.67MB 71.1s
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 42.99MB / 60.27MB 69.2s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 39.85MB / 64.43MB 65.9s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 44.04MB / 212.05MB 71.6s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 45.09MB / 60.27MB 74.3s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 41.94MB / 64.43MB 71.0s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 46.14MB / 212.05MB 76.7s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 49.28MB / 57.67MB 81.3s
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 48.23MB / 60.27MB 79.4s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 45.09MB / 64.43MB 76.1s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 49.28MB / 212.05MB 81.8s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 51.38MB / 60.27MB 83.4s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 47.19MB / 64.43MB 81.2s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 51.38MB / 212.05MB 86.9s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 52.43MB / 60.27MB 88.5s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 54.53MB / 57.67MB 91.5s
+#7 ...
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 49.28MB / 64.43MB 86.3s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 54.53MB / 212.05MB 92.0s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 54.53MB / 60.27MB 93.6s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 51.38MB / 64.43MB 91.4s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 0B / 23.87MB 0.2s
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 57.67MB / 57.67MB 98.8s done
+#7 extracting sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64 0.8s done
+#7 DONE 99.7s
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 ...
+
+#7 [runner 1/5] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 extracting sha256:b2c0fd336fa55771e605f285876d0d87bfe532815a216c1ffd967d2d3f0d10c6 0.0s done
+#7 extracting sha256:83945018ef1d3aa4549cb1365427798691677d6ba0daa9f8b92a7d7860987dbd done
+#7 DONE 99.7s
+
+#9 [runner 2/5] WORKDIR /usr/app
+#9 DONE 0.0s
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 56.62MB / 60.27MB 98.7s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 56.62MB / 212.05MB 97.1s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 2.10MB / 23.87MB 3.9s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 54.53MB / 64.43MB 96.5s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 59.77MB / 60.27MB 102.2s
+#8 sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 60.27MB / 60.27MB 103.5s done
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 58.72MB / 212.05MB 102.2s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 0B / 48.53MB 0.2s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 4.19MB / 23.87MB 8.4s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 56.62MB / 64.43MB 101.6s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 61.87MB / 212.05MB 107.3s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 2.10MB / 48.53MB 5.3s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 6.29MB / 23.87MB 12.6s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 58.72MB / 64.43MB 106.7s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 8.39MB / 23.87MB 17.1s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 63.96MB / 212.05MB 112.4s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 4.19MB / 48.53MB 10.4s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 61.87MB / 64.43MB 111.8s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 10.49MB / 23.87MB 20.3s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 7.34MB / 48.53MB 15.3s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 67.11MB / 212.05MB 117.5s
+#8 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 64.43MB / 64.43MB 115.7s done
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 12.58MB / 23.87MB 25.1s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 10.49MB / 48.53MB 20.0s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 14.68MB / 23.87MB 27.5s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 70.25MB / 212.05MB 122.6s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 16.78MB / 23.87MB 31.1s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 13.63MB / 48.53MB 24.5s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 73.40MB / 212.05MB 127.7s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 18.87MB / 23.87MB 33.3s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 16.78MB / 48.53MB 27.5s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 20.97MB / 23.87MB 35.6s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 78.64MB / 212.05MB 132.8s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 23.07MB / 23.87MB 38.4s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 19.92MB / 48.53MB 31.8s
+#8 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 23.87MB / 23.87MB 39.8s done
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 81.79MB / 212.05MB 137.9s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 23.07MB / 48.53MB 36.2s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 26.21MB / 48.53MB 39.0s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 85.98MB / 212.05MB 143.0s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 29.36MB / 48.53MB 42.3s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 32.51MB / 48.53MB 45.6s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 92.27MB / 212.05MB 148.1s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 35.65MB / 48.53MB 48.6s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 38.80MB / 48.53MB 50.6s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 99.61MB / 212.05MB 153.2s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 41.94MB / 48.53MB 54.0s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 105.91MB / 212.05MB 158.3s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 45.09MB / 48.53MB 57.3s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 109.05MB / 212.05MB 163.4s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 48.23MB / 48.53MB 62.0s
+#8 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 48.53MB / 48.53MB 62.2s done
+#8 extracting sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033
+#8 extracting sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 0.8s done
+#8 extracting sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d
+#8 extracting sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 0.4s done
+#8 extracting sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56
+#8 extracting sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 1.3s done
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 115.34MB / 212.05MB 168.5s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 124.78MB / 212.05MB 173.6s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 136.31MB / 212.05MB 177.2s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 145.75MB / 212.05MB 182.3s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 157.29MB / 212.05MB 186.2s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 168.82MB / 212.05MB 189.8s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 179.31MB / 212.05MB 194.9s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 190.84MB / 212.05MB 199.7s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 200.28MB / 212.05MB 204.8s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 209.72MB / 212.05MB 209.9s
+#8 sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 212.05MB / 212.05MB 210.5s done
+#8 extracting sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96
+#8 extracting sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 3.4s done
+#8 DONE 217.9s
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 extracting sha256:27eaadc8f5a657d724e7b789209af889af24248618bcf8020dcfdef96c5ec6d3 0.0s done
+#8 extracting sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46
+#8 extracting sha256:75e0695c8c63188ae80c90a1d9a85f920b7e1b1728dc23bc0574089075644b46 1.5s done
+#8 DONE 219.5s
+
+#8 [dependencias-produccion 1/5] FROM docker.io/library/node:24@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#8 extracting sha256:ec93e39fa999ee9d4224d1cebea13c245f7467c8526baef4dc4452738ade02d3 0.0s done
+#8 extracting sha256:d314edef81a7b366cf0a24083b90927d1f649f7d485e68eecb45807fb6d7abcb 0.0s done
+#8 DONE 219.5s
+
+#10 [dependencias-produccion 2/5] WORKDIR /usr/app
+#10 DONE 0.0s
+
+#11 [dependencias-produccion 3/5] RUN corepack enable
+#11 DONE 0.1s
+
+#12 [dependencias-produccion 4/5] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+#12 DONE 0.0s
+
+#13 [dependencias-produccion 5/5] RUN pnpm install --prod --frozen-lockfile
+#13 0.225 ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.31.0.tgz
+#13 1.106 Downloading the pnpm 12.31.0 binary for linux-x64...
+#13 ...
+
+#14 [construccion 5/8] RUN pnpm install --frozen-lockfile
+#14 0.221 ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.31.0.tgz
+#14 1.049 Downloading the pnpm 12.31.0 binary for linux-x64...
+#14 17.62 Progress: resolved 1, reused 0, downloaded 0, added 0
+#14 18.39 Packages are hard linked from the content-addressable store to the virtual store.
+#14 18.39   Content-addressable store is at: /root/.local/share/pnpm/store/v11
+#14 18.39   Virtual store is at:             node_modules/.pnpm
+#14 19.39 Progress: resolved 643, reused 0, downloaded 86, added 85
+#14 20.40 Progress: resolved 643, reused 0, downloaded 169, added 168
+#14 21.40 Progress: resolved 643, reused 0, downloaded 243, added 242
+#14 22.40 Progress: resolved 643, reused 0, downloaded 344, added 344
+#14 23.43 Progress: resolved 643, reused 0, downloaded 463, added 462
+#14 24.43 Progress: resolved 643, reused 0, downloaded 565, added 565
+#14 25.12 [WARN] Tarball download average speed 38 KiB/s (size 38 KiB) is below 50 KiB/s: https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz (GET)
+#14 25.12 [WARN] Tarball download average speed 37 KiB/s (size 38 KiB) is below 50 KiB/s: https://registry.npmjs.org/memfs/-/memfs-3.5.3.tgz (GET)
+#14 26.32 Progress: resolved 643, reused 0, downloaded 632, added 631
+#14 27.52 Progress: resolved 643, reused 0, downloaded 635, added 634
+#14 28.53 Progress: resolved 643, reused 0, downloaded 638, added 638
+#14 29.00 [WARN] Request took 11385ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+#14 30.80 Progress: resolved 643, reused 0, downloaded 643, added 642
+#14 30.93 Progress: resolved 643, reused 0, downloaded 643, added 643, done
+#14 30.93 Packages: +643 (100% downloaded)
+#14 30.93 ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+#14 30.96 
+#14 30.96 ✓ Lockfile passes supply-chain policies
+#14 30.96 · Lockfile is up to date, resolution step is skipped
+#14 30.96 
+#14 30.96 Done in 13.4s using pnpm v12.31.0
+#14 DONE 31.1s
+
+#13 [dependencias-produccion 5/5] RUN pnpm install --prod --frozen-lockfile
+#13 ...
+
+#15 [construccion 6/8] COPY nest-cli.json tsconfig*.json ./
+#15 DONE 0.2s
+
+#13 [dependencias-produccion 5/5] RUN pnpm install --prod --frozen-lockfile
+#13 ...
+
+#16 [construccion 7/8] COPY src ./src
+#16 DONE 0.0s
+
+#17 [construccion 8/8] RUN pnpm build
+#17 0.116 $ nest build
+#17 DONE 2.4s
+
+#13 [dependencias-produccion 5/5] RUN pnpm install --prod --frozen-lockfile
+#13 33.24 Progress: resolved 1, reused 0, downloaded 0, added 0
+#13 33.95 Packages are hard linked from the content-addressable store to the virtual store.
+#13 33.95   Content-addressable store is at: /root/.local/share/pnpm/store/v11
+#13 33.95   Virtual store is at:             node_modules/.pnpm
+#13 ...
+
+#18 [runner 3/5] COPY --from=construccion /usr/app/package.json ./
+#18 DONE 0.1s
+
+#19 [runner 4/5] COPY --from=construccion /usr/app/dist ./dist
+#19 DONE 0.0s
+
+#13 [dependencias-produccion 5/5] RUN pnpm install --prod --frozen-lockfile
+#13 35.01 Progress: resolved 104, reused 0, downloaded 72, added 71
+#13 36.03 Progress: resolved 104, reused 0, downloaded 99, added 98
+#13 36.03 [WARN] Tarball download average speed 40 KiB/s (size 66 KiB) is below 50 KiB/s: https://registry.npmjs.org/qs/-/qs-6.15.2.tgz (GET)
+#13 37.23 Progress: resolved 104, reused 0, downloaded 102, added 101
+#13 37.80 [WARN] Tarball download average speed 28 KiB/s (size 95 KiB) is below 50 KiB/s: https://registry.npmjs.org/@nestjs/common/-/common-11.1.24.tgz (GET)
+#13 41.43 Progress: resolved 104, reused 0, downloaded 104, added 103
+#13 45.28 [WARN] Request took 12043ms: https://registry.npmjs.org/electron-to-chromium
+#13 45.33 [WARN] Request took 12090ms: https://registry.npmjs.org/@typescript-eslint%2Ftypes
+#13 48.61 [WARN] Request took 10762ms: https://registry.npmjs.org/@typescript-eslint%2Futils
+#13 53.98 [WARN] Request took 17447ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+#13 54.00 Progress: resolved 104, reused 0, downloaded 104, added 104, done
+#13 54.00 Packages: +104 (100% downloaded)
+#13 54.00 ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+#13 54.02 
+#13 54.02 ✓ Lockfile passes supply-chain policies
+#13 54.02 · Lockfile is up to date, resolution step is skipped
+#13 54.02 
+#13 54.02 Done in 20.8s using pnpm v12.31.0
+#13 DONE 54.1s
+
+#20 [runner 5/5] COPY --from=dependencias-produccion /usr/app/node_modules ./node_modules
+#20 DONE 0.3s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 0.5s done
+#21 exporting manifest sha256:5639f0af4c66fc380d64989f379d8b9ce2fa82fa5b8b996fb0fbc6cd1c3409b5 done
+#21 exporting config sha256:a034b456758422450f8e868de43ea7fd6a3270bc74c20d52d0b25f1ec3dc9a0b done
+#21 pushing layers
+#21 ...
+
+#22 [auth] marioantonioramirezcaceres/tarea_3-final:pull,push token for registry-1.docker.io
+#22 DONE 0.0s
+
+#21 exporting to image
+#21 pushing layers 3.9s done
+#21 pushing manifest for docker.io/marioantonioramirezcaceres/tarea_3-final:mario-ramirez@sha256:5639f0af4c66fc380d64989f379d8b9ce2fa82fa5b8b996fb0fbc6cd1c3409b5
+#21 pushing manifest for docker.io/marioantonioramirezcaceres/tarea_3-final:mario-ramirez@sha256:5639f0af4c66fc380d64989f379d8b9ce2fa82fa5b8b996fb0fbc6cd1c3409b5 1.8s done
+#21 pushing layers 0.4s done
+#21 pushing manifest for docker.io/marioantonioramirezcaceres/tarea_3-final:3.0.0@sha256:5639f0af4c66fc380d64989f379d8b9ce2fa82fa5b8b996fb0fbc6cd1c3409b5
+#21 pushing manifest for docker.io/marioantonioramirezcaceres/tarea_3-final:3.0.0@sha256:5639f0af4c66fc380d64989f379d8b9ce2fa82fa5b8b996fb0fbc6cd1c3409b5 1.8s done
+#21 DONE 8.5s
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (deploy)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] withKubeConfig
+[Pipeline] {
+[Pipeline] sh
++ kubectl apply -f entrega.yaml
+namespace/ns-mario-ramirez unchanged
+configmap/config-mario-ramirez unchanged
+secret/secret-mario-ramirez configured
+deployment.apps/app-mario-ramirez unchanged
+service/svc-mario-ramirez unchanged
++ kubectl -n ns-mario-ramirez rollout restart deployment/app-mario-ramirez
+deployment.apps/app-mario-ramirez restarted
++ kubectl -n ns-mario-ramirez rollout status deployment/app-mario-ramirez '--timeout=300s'
+Waiting for deployment "app-mario-ramirez" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "app-mario-ramirez" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "app-mario-ramirez" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "app-mario-ramirez" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "app-mario-ramirez" rollout to finish: 1 old replicas are pending termination...
+deployment "app-mario-ramirez" successfully rolled out
+[Pipeline] }
+[kubernetes-cli] kubectl configuration cleaned up
+[Pipeline] // withKubeConfig
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // podTemplate
+[Pipeline] End of Pipeline
+Finished: SUCCESS
